@@ -20,16 +20,10 @@
 
 By the end of this module, participants will be able to:
 
-1. 
-**Explain the core components** and workflows that enable AI integration within web applications.
-
-
+1. **Explain the core components** and workflows that enable AI integration within web applications.
 2. **Differentiate** between standard deterministic web logic and probabilistic AI-driven logic.
 3. **Analyze** the architecture of an AI application, specifically identifying how data flows between the Client, Server, and AI API.
-4. 
-**Identify** the necessary tools for building these applications, including Node.js, React, and the OpenAI API.
-
-
+4. **Identify** the necessary tools for building these applications, including Node.js, React, and the OpenAI API.
 
 ---
 
