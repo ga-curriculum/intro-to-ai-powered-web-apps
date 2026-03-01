@@ -10,7 +10,7 @@
 2. Core Components of AI Architecture
 3. The AI Request-Response Workflow
 4. Real-World Use Cases & Capabilities
-5. Lab: Analyzing AI App Architecture
+5. Case study: Analyzing AI App Architecture
 6. Wrap-Up and Reflection
 7. Resources
 
@@ -20,16 +20,10 @@
 
 By the end of this module, participants will be able to:
 
-1. 
-**Explain the core components** and workflows that enable AI integration within web applications.
-
-
+1. **Explain the core components** and workflows that enable AI integration within web applications.
 2. **Differentiate** between standard deterministic web logic and probabilistic AI-driven logic.
 3. **Analyze** the architecture of an AI application, specifically identifying how data flows between the Client, Server, and AI API.
-4. 
-**Identify** the necessary tools for building these applications, including Node.js, React, and the OpenAI API.
-
-
+4. **Identify** the necessary tools for building these applications, including Node.js, React, and the OpenAI API.
 
 ---
 
@@ -41,29 +35,56 @@ By the end of this module, participants will be able to:
 | 2 | Core Components of AI Architecture | 30 |
 | 3 | The AI Request-Response Workflow | 25 |
 | 4 | Real-World Use Cases & Capabilities | 15 |
-| 5 | Lab: Analyzing AI App Architecture | 30 |
+| 5 | Case study: Analyzing AI App Architecture | 30 |
 
 ---
 
 ## 1. Introduction to AI-Powered Web Apps
 
-A traditional web application typically follows a deterministic path: input  always results in output . For example, if a user clicks a "Login" button with the correct password, the server *always* grants access.
+> Building an AI app means extending the standard Client-Server architecture to include an external AI Service Provider (the Model layer).
 
-An **AI-powered web application** introduces **probabilistic** logic. It uses Large Language Models (LLMs) or other machine learning models to process unstructured data (like natural language text, images, or audio) and generate dynamic, intelligent responses.
+**Example:** When a user interacts with a chatbot, the React client displays the UI, the Node.js server securely processes the request, and the OpenAI API generates the response text.
 
-### Key Differences
+```mermaid
+graph LR
+    A[React Client] -->|Sends User Prompt| B[Node.js Server]
+    B -->|Sends Prompt + Secure API Key| C[OpenAI API]
+    C -->|Returns AI Generated Data| B
+    B -->|Forwards Data to UI| A
 
-| Feature | Traditional Web App | AI-Powered Web App |
-| --- | --- | --- |
-| **Input Data** | Structured (Forms, IDs, Buttons) | Unstructured (Natural Language, Images) |
-| **Processing** | Explicit Logic (`if/else`, Database Queries) | Inference (Pattern Matching, Prediction) |
-| **Output** | Deterministic (Exact Data Rows) | Generative (New Text, Summaries, Code) |
+```
+
+### Standard deterministic web logic VS probabilistic AI-driven logic.
+
+> A traditional web application typically follows a deterministic path where explicit logic (like `if/else` statements or exact database queries) ensures an input always results in a specific output. 
+> 
+> An AI-powered web application introduces probabilistic logic, using models to process unstructured data and generate dynamic, intelligent responses via inference and pattern matching.
+> 
+> **Example:**
+> 
+> **Deterministic (Traditional):** A keyword search on a bookstore site looks for exact matches of "Fantasy" in the database title column.
+> 
+> **Probabilistic (AI-Powered):** A semantic search allows a user to type "books that feel like a rainy day in London," and the AI interprets the meaning to find relevant titles, even if they don't contain those specific keywords.
+
+### Analyze the architecture or data flow of an AI application
+
+> You must understand the step-by-step lifecycle of a request. 
+> 
+> The Node.js server acts as a secure middleware bridge. It is crucial because it holds the secret API keys (e.g., `OPENAI_API_KEY`), which must never be stored on the client-side (React) to prevent theft.
+> 
+> **Example:** A user requests a poem. The client POSTs to your server's `/api/generate` route. Your server attaches the Authorization Header (Bearer Token) and forwards it to `https://api.openai.com/v1/chat/completions`.
+
+
+### Identify the necessary tools for building AI web applications
+
+> Each tool has a strict responsibility.
 
 **Example:**
 
-* **Traditional:** A keyword search on a bookstore site looks for exact matches of "Fantasy" in the database title column.
-* **AI-Powered:** A semantic search allows a user to type "books that feel like a rainy day in London," and the AI interprets the *meaning* to find relevant titles, even if they don't contain those specific keywords.
-
+* **React:** Manages the presentation state, such as showing a "typing..." indicator.
+* **Node.js:** Authenticates the request and safely stores environment variables.
+* **OpenAI API:** The heavy Machine Learning model that performs the actual data generation.
+  
 ---
 
 ## 2. Core Components of AI Architecture
@@ -72,22 +93,9 @@ To build an AI-powered application, we extend the standard Client-Server archite
 
 ### The Three Pillars
 
-1. **The Client (React):**
-* This is the user interface (UI) where the user inputs their prompt (e.g., a chat box or a text area).
-* It manages the **presentation state**, such as showing a "typing..." indicator while waiting for the AI.
-
-
-2. **The Backend Server (Node.js):**
-* Acts as the secure **middleware**.
-* **Crucial Role:** It holds the secret API keys (e.g., `OPENAI_API_KEY`). **Never** store these keys on the client-side (React), as they can be stolen by inspecting the browser code.
-* It may also sanitize inputs or log usage data before forwarding the request to the AI provider.
-
-
-3. **The AI Provider (OpenAI API):**
-* An external service that hosts the heavy Machine Learning models (like GPT-4).
-* It receives the prompt from your Node.js server, performs the inference, and returns the generated text or data.
-
-
+| 1. **The Client (React)** | 2. **The Backend Server (Node.js):** | 3. **The AI Provider (OpenAI API):** |
+| --- | --- | --- |
+| This is the user interface (UI) where the user inputs their prompt (e.g., a chat box or a text area). <br/><br/> It manages the **presentation state**, such as showing a "typing..." indicator while waiting for the AI. | Acts as the secure **middleware**. <br/><br/> **Crucial Role:** It holds the secret API keys (e.g., `OPENAI_API_KEY`). <br/><br/> **Never** store these keys on the client-side (React), as they can be stolen by inspecting the browser code. It may also sanitize inputs or log usage data before forwarding the request to the AI provider. | An external service that hosts the heavy Machine Learning models (like GPT-4). <br/><br/> It receives the prompt from your Node.js server, performs the inference, and returns the generated text or data. |
 
 ### Diagram: High-Level Architecture
 
@@ -124,13 +132,29 @@ Understanding the lifecycle of a request is critical for debugging and performan
 * The Node.js server receives the text.
 * It constructs a payload required by the OpenAI API (specifying the model, temperature, and system instructions).
 * It attaches the **Authorization Header** (Bearer Token) using the environment variable.
-
-
 4. **External Call:** The Node.js server sends this request to `https://api.openai.com/v1/chat/completions`.
 5. **Inference:** OpenAI processes the prompt. This can take several seconds (latency).
 6. **Response:** OpenAI sends the JSON response back to the Node.js server.
 7. **Relay:** The Node.js server forwards this response back to the React client.
 8. **Rendering:** React updates the DOM to display the haiku.
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant React as React Client
+    participant Node as Node.js Server
+    participant OpenAI as OpenAI API
+
+    User->>React: Types "Write a haiku"
+    React->>Node: POST /api/generate
+    Note over Node: Attaches secure OPENAI_API_KEY
+    Node->>OpenAI: POST /v1/chat/completions
+    Note over OpenAI: Inference (Processing time)
+    OpenAI-->>Node: Returns JSON Response
+    Node-->>React: Forwards Response
+    React-->>User: Renders Haiku on DOM
+
+```
 
 ### Code Snippet: The Node.js "Middleman"
 
@@ -180,11 +204,11 @@ AI integration allows for features that were previously impossible to code with 
 
 ---
 
-## 5. Lab: Analyzing AI App Architecture
+## 5. Case Study: Analyzing AI App Architecture
 
 **Objective:** Analyze an existing AI web app and diagram its data flow and API dependencies.
 
-In this lab, you will act as a "Reverse Engineer." You will look at a live AI demonstration and deduce how it functions behind the scenes using Browser Developer Tools.
+In this case study, you will act as a "Reverse Engineer." You will look at a live AI demonstration and deduce how it functions behind the scenes using Browser Developer Tools.
 
 ### Step 1: The Setup
 

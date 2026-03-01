@@ -25,7 +25,7 @@ By the end of this session, students will be able to:
 | **30 min** | **Core Architecture (The Stack)** | Whiteboard the Client (React) -> Server (Node.js) -> AI Provider (OpenAI) flow. Emphasize why the Node.js layer is mandatory (Security). |
 | **25 min** | **The Request/Response Workflow** | Walk through the lifecycle of a request. Discuss "Latency" and "Asynchronous" handling (loading states). |
 | **15 min** | **Real-World Use Cases** | Brainstorming session. Move beyond "Chatbots" to discuss summarization, data extraction, and personalization. |
-| **30 min** | **Lab: Analyzing AI App Architecture** | Facilitate the "Reverse Engineering" lab. Help students use DevTools to find the API payload in a live AI app. |
+| **30 min** | **Case study: Analyzing AI App Architecture** | Facilitate the "Reverse Engineering" Case study. Help students use DevTools to find the API payload in a live AI app. |
 
 ---
 
@@ -62,9 +62,9 @@ By the end of this session, students will be able to:
 
 ---
 
-## Lab Guide: Analyzing AI App Architecture
+## Case study Guide: Analyzing AI App Architecture
 
-**Lab Objective:** Analyze an existing AI web app and diagram its data flow and API dependencies.
+**Case study Objective:** Analyze an existing AI web app and diagram its data flow and API dependencies.
 
 ### Setup
 
@@ -88,7 +88,7 @@ By the end of this session, students will be able to:
 
 ### Debrief Questions
 
-At the end of the lab, ask:
+At the end of the Case study, ask:
 
 1. "Did you see the API Key in the browser's Network tab?" (Hopefully NO. If they did, discussing *why* that's bad—or if it was a client-side only demo, why that's insecure—is valuable).
 2. "What was the `model` name listed in the payload?" (e.g., `gpt-3.5-turbo` or `gpt-4`).
