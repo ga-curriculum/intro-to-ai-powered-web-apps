@@ -59,20 +59,22 @@ graph LR
 > A traditional web application typically follows a deterministic path where explicit logic (like `if/else` statements or exact database queries) ensures an input always results in a specific output. 
 > 
 > An AI-powered web application introduces probabilistic logic, using models to process unstructured data and generate dynamic, intelligent responses via inference and pattern matching.
-> 
-> **Example:**
-> 
-> **Deterministic (Traditional):** A keyword search on a bookstore site looks for exact matches of "Fantasy" in the database title column.
-> 
-> **Probabilistic (AI-Powered):** A semantic search allows a user to type "books that feel like a rainy day in London," and the AI interprets the meaning to find relevant titles, even if they don't contain those specific keywords.
+
+**Example:**
+
+- **Deterministic (Traditional):** 
+  - A keyword search on a bookstore site looks for exact matches of "Fantasy" in the database title column.
+- **Probabilistic (AI-Powered):** 
+  - A semantic search allows a user to type "books that feel like a rainy day in London," and the AI interprets the meaning to find relevant titles, even if they don't contain those specific keywords.
 
 ### Analyze the architecture or data flow of an AI application
 
 > You must understand the step-by-step lifecycle of a request. 
 > 
 > The Node.js server acts as a secure middleware bridge. It is crucial because it holds the secret API keys (e.g., `OPENAI_API_KEY`), which must never be stored on the client-side (React) to prevent theft.
-> 
-> **Example:** A user requests a poem. The client POSTs to your server's `/api/generate` route. Your server attaches the Authorization Header (Bearer Token) and forwards it to `https://api.openai.com/v1/chat/completions`.
+
+**Example:** 
+<br/>A user requests a poem. The client POSTs to your server's `/api/generate` route. Your server attaches the Authorization Header (Bearer Token) and forwards it to `https://api.openai.com/v1/chat/completions`.
 
 
 ### Identify the necessary tools for building AI web applications
@@ -129,9 +131,9 @@ Understanding the lifecycle of a request is critical for debugging and performan
 1. **User Action:** The user types "Write a haiku about coding" in the React frontend.
 2. **Client Request:** React sends a `POST` request to your own Node.js API route (e.g., `/api/generate`).
 3. **Server Processing:**
-* The Node.js server receives the text.
-* It constructs a payload required by the OpenAI API (specifying the model, temperature, and system instructions).
-* It attaches the **Authorization Header** (Bearer Token) using the environment variable.
+   * The Node.js server receives the text.
+   * It constructs a payload required by the OpenAI API (specifying the model, temperature, and system instructions).
+   * It attaches the **Authorization Header** (Bearer Token) using the environment variable.
 4. **External Call:** The Node.js server sends this request to `https://api.openai.com/v1/chat/completions`.
 5. **Inference:** OpenAI processes the prompt. This can take several seconds (latency).
 6. **Response:** OpenAI sends the JSON response back to the Node.js server.
